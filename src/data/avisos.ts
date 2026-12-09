@@ -1,7 +1,7 @@
 /**
- * Os textos da página dos avisos ao cliente no WhatsApp (/avisos), a página da campanha do golpe do falso advogado. Os
- * avisos fazem parte do atendimento no WhatsApp (/atendimento), menos o de processo sem novidade, que é um adicional:
- * saem do WhatsApp do escritório, e o botão do aviso leva o cliente ao assistente de consulta. Sem o nome das
+ * Os textos da página dos avisos ao cliente no WhatsApp (/avisos), a página da campanha do golpe do falso advogado,
+ * fora do menu. Os avisos fazem parte do Atendente Virtual (/atendimento), menos o de processo sem novidade, que é um
+ * adicional: saem do WhatsApp do escritório, e o botão do aviso leva o cliente à consulta do processo. Sem o nome das
  * ferramentas, e sem a promessa de que os avisos impedem o golpe: eles acostumam o cliente a receber as notícias do
  * processo pelo canal oficial do escritório.
  */
@@ -21,7 +21,7 @@ export const hero = {
     'avisos ao cliente, o escritório dá as notícias antes de o cliente perguntar, sempre pelo WhatsApp oficial: o ' +
     'andamento novo no processo, os lembretes da audiência e da perícia e, quando não há novidade, o aviso de que o ' +
     'processo segue em andamento.',
-  detalhe: 'Parte do atendimento no WhatsApp · diagnóstico gratuito',
+  detalhe: 'Parte do Atendente Virtual · diagnóstico gratuito',
 };
 
 // A conversa do celular do hero: os três avisos, em dias diferentes. Ilustração, com dados fictícios: os números de
@@ -83,7 +83,7 @@ export const avisos = [
     titulo: 'Andamento novo no processo',
     texto:
       'Quando a equipe registra um andamento novo para o cliente no sistema de gestão, ele recebe o aviso com um botão ' +
-      'para consultar o processo na hora, pelo assistente do escritório.',
+      'para consultar o processo na hora, pelo Atendente Virtual do escritório.',
   },
   {
     titulo: 'Lembrete da audiência e da perícia',
@@ -137,7 +137,9 @@ export const comoFunciona = [
   },
   {
     titulo: 'O cliente recebe no WhatsApp do escritório',
-    texto: 'Das 8h às 20h, e consulta o processo pelo assistente, a qualquer hora, com o texto que a equipe escreveu.',
+    texto:
+      'Das 8h às 20h, e consulta o processo pelo Atendente Virtual, a qualquer hora, com o texto que a equipe ' +
+      'escreveu.',
   },
 ];
 
@@ -152,7 +154,9 @@ export const regras = [
   },
   {
     titulo: 'O andamento não vai na mensagem',
-    texto: 'O aviso diz que há novidade, e o cliente vê o andamento no assistente, com o texto que a equipe escreveu.',
+    texto:
+      'O aviso diz que há novidade, e o cliente vê o andamento no Atendente Virtual, com o texto que a equipe ' +
+      'escreveu.',
   },
   {
     titulo: 'Uma vez só',
@@ -182,18 +186,19 @@ export const perguntas: { pergunta: string; resposta: string; link?: { href: str
       'valores.',
   },
   {
-    pergunta: 'Preciso ter o atendimento no WhatsApp da SmartADV?',
+    pergunta: 'Preciso ter o Atendente Virtual da SmartADV?',
     resposta:
-      'Sim. Os avisos saem do WhatsApp do escritório, na plataforma de atendimento que implantamos, e o botão do aviso ' +
-      'leva o cliente ao assistente de consulta. Se o escritório ainda não tem o atendimento, implantamos os dois ' +
-      'juntos.',
-    link: { href: '/atendimento', texto: 'Conheça o atendimento no WhatsApp →' },
+      'Sim. Os avisos fazem parte do Atendente Virtual: saem do WhatsApp do escritório, na plataforma de atendimento ' +
+      'que implantamos, e o botão do aviso leva o cliente à consulta do processo. Se o escritório ainda não tem a ' +
+      'plataforma, implantamos junto.',
+    link: { href: '/atendimento', texto: 'Conheça o Atendente Virtual →' },
   },
   {
     pergunta: 'O cliente recebe o andamento na mensagem?',
     resposta:
-      'Não. O aviso diz que há uma novidade no processo, e o cliente toca no botão para ver o andamento no assistente, ' +
-      'com o texto que a equipe escreveu para ele. O lembrete da audiência e da perícia leva a data, a hora e o local.',
+      'Não. O aviso diz que há uma novidade no processo, e o cliente toca no botão para ver o andamento no ' +
+      'Atendente Virtual, com o texto que a equipe escreveu para ele. O lembrete da audiência e da perícia leva a ' +
+      'data, a hora e o local.',
   },
   {
     pergunta: 'Com que frequência o cliente recebe os avisos?',

@@ -223,9 +223,10 @@ export const perguntas = [
   {
     pergunta: 'E a consulta de processo pelo WhatsApp?',
     resposta:
-      'É um produto à parte, com mensalidade, que costuma entrar na segunda fase: o cliente consulta andamento, ' +
-      'audiência e perícia a qualquer hora, no WhatsApp do escritório.',
-    link: { href: '/atendimento', texto: 'Conheça o atendimento no WhatsApp' },
+      'É o Atendente Virtual, um produto à parte, com mensalidade, que costuma entrar na segunda fase: o cliente ' +
+      'consulta andamento, audiência e perícia a qualquer hora, no WhatsApp do escritório, e recebe os avisos do ' +
+      'processo antes de perguntar.',
+    link: { href: '/atendimento', texto: 'Conheça o Atendente Virtual' },
   },
 ];
 

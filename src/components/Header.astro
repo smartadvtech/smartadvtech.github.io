@@ -16,15 +16,13 @@ const { campanha = false, contato } = Astro.props;
 const linkDoBotao = linkDeContato(contato);
 const rotuloDoLead = contato?.rastrear ?? 'contato';
 
-// A consultoria fica solta no menu, na frente: é o que a SmartADV é antes de tudo, e a tecnologia é o instrumento
-// dela. Os produtos ficam no submenu "Tecnologia", com o nome completo: soltos no menu, "Atendimento" e "Avisos"
-// pareciam o contato da SmartADV e um mural de comunicados. Com a barra na frente, os links funcionam a partir de
-// qualquer página.
-const consultoria = { href: '/consultoria', nome: 'Consultoria', texto: 'A operação do escritório organizada' };
-
-const tecnologia = [
-  { href: '/atendimento', nome: 'Atendimento no WhatsApp', texto: 'O cliente consulta o processo a qualquer hora' },
-  { href: '/avisos', nome: 'Avisos ao cliente', texto: 'As notícias do processo antes da pergunta' },
+// A consultoria vem primeiro: é o que a SmartADV é antes de tudo, e a tecnologia é o instrumento dela. O produto vai
+// pelo nome, Atendente Virtual, e não por "Atendimento", que parecia o contato da SmartADV. A página dos avisos
+// (/avisos) é da campanha do golpe do falso advogado e fica fora do menu: a do Atendente Virtual leva a ela. Com a
+// barra na frente, os links funcionam a partir de qualquer página.
+const paginas = [
+  { href: '/consultoria', nome: 'Consultoria', texto: 'A operação do escritório organizada' },
+  { href: '/atendimento', nome: 'Atendente Virtual', texto: 'O cliente atendido a qualquer hora' },
 ];
 
 const links = [
@@ -49,30 +47,7 @@ const links = [
     }
 
     <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex" data-so-pelo-site={campanha || undefined}>
-      <a href={consultoria.href} class="text-sm text-nevoa transition-colors hover:text-ouro-300">{consultoria.nome}</a>
-      {/* Abre no clique, e não ao passar o mouse: funciona no toque e no teclado */}
-      <details class="group/tecnologia relative">
-        <summary
-          class="flex cursor-pointer list-none items-center gap-1.5 text-sm text-nevoa transition-colors hover:text-ouro-300 group-open/tecnologia:text-ouro-300 [&::-webkit-details-marker]:hidden"
-        >
-          Tecnologia
-          <svg class="size-3.5 transition-transform group-open/tecnologia:rotate-180" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </summary>
-        <ul class="absolute top-full left-0 mt-5 w-88 rounded-sm border border-white/10 bg-navy-900 p-2 shadow-2xl">
-          {
-            tecnologia.map(({ href, nome, texto }) => (
-              <li>
-                <a href={href} class="group/item block rounded-sm px-4 py-3 hover:bg-white/5">
-                  <span class="block text-sm font-semibold text-white group-hover/item:text-ouro-300">{nome}</span>
-                  <span class="mt-0.5 block text-xs text-nevoa-suave">{texto}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </details>
+      {paginas.map(({ href, nome }) => <a href={href} class="text-sm text-nevoa transition-colors hover:text-ouro-300">{nome}</a>)}
       {links.map(({ href, texto }) => <a href={href} class="text-sm text-nevoa transition-colors hover:text-ouro-300">{texto}</a>)}
       <a href={linkDoBotao} class="botao-ouro px-5 py-2.5" data-rastrear={rotuloDoLead}>Fale com a gente</a>
     </nav>
@@ -93,23 +68,14 @@ const links = [
         aria-label="Principal"
         class="absolute right-0 mt-3 flex w-72 flex-col gap-1 rounded-sm border border-white/10 bg-navy-900 p-3 shadow-2xl"
       >
-        <a href={consultoria.href} class="block rounded-sm px-3 py-2.5 hover:bg-white/5">
-          <span class="block text-sm text-white">{consultoria.nome}</span>
-          <span class="mt-0.5 block text-xs text-nevoa-suave">{consultoria.texto}</span>
-        </a>
-        <p id="menu-tecnologia" class="eyebrow px-3 pt-3 pb-1 text-ouro-500">Tecnologia</p>
-        <ul aria-labelledby="menu-tecnologia">
-          {
-            tecnologia.map(({ href, nome, texto }) => (
-              <li>
-                <a href={href} class="block rounded-sm px-3 py-2.5 hover:bg-white/5">
-                  <span class="block text-sm text-white">{nome}</span>
-                  <span class="mt-0.5 block text-xs text-nevoa-suave">{texto}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        {
+          paginas.map(({ href, nome, texto }) => (
+            <a href={href} class="block rounded-sm px-3 py-2.5 hover:bg-white/5">
+              <span class="block text-sm text-white">{nome}</span>
+              <span class="mt-0.5 block text-xs text-nevoa-suave">{texto}</span>
+            </a>
+          ))
+        }
         <span class="mx-3 my-2 border-t border-white/10" aria-hidden="true"></span>
         {links.map(({ href, texto }) => <a href={href} class="rounded-sm px-3 py-2.5 text-sm text-nevoa hover:bg-white/5 hover:text-ouro-300">{texto}</a>)}
         <a href={linkDoBotao} class="botao-ouro mt-2" data-rastrear={rotuloDoLead}>Fale com a gente</a>
@@ -119,8 +85,8 @@ const links = [
 </header>
 
 <script>
-  // Os dois menus (o submenu "Tecnologia" do desktop e o do celular) são <details>. Eles fecham ao escolher um destino,
-  // com um clique fora e com o Esc, que devolve o foco a quem os abriu.
+  // O menu do celular é um <details>. Ele fecha ao escolher um destino, com um clique fora e com o Esc, que devolve o
+  // foco a quem o abriu.
   const menus = document.querySelectorAll<HTMLDetailsElement>('header details');
 
   menus.forEach((menu) => {

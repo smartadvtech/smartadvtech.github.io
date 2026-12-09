@@ -26,14 +26,14 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
 | Pasta | O que tem |
 |---|---|
 | `src/data/site.ts` | os textos das seções da home |
-| `src/data/atendimento.ts` | os textos da página do atendimento no WhatsApp (`/atendimento`), a página da campanha |
+| `src/data/atendimento.ts` | os textos da página do Atendente Virtual (`/atendimento`), a página da campanha |
 | `src/data/consultoria.ts` | os textos da página da consultoria (`/consultoria`), a campanha da organização do escritório |
-| `src/data/avisos.ts` | os textos da página dos avisos ao cliente (`/avisos`), a campanha do golpe do falso advogado. Os três avisos aparecem também na página do atendimento, de que eles fazem parte |
+| `src/data/avisos.ts` | os textos da página dos avisos ao cliente (`/avisos`), a campanha do golpe do falso advogado, fora do menu. Os avisos fazem parte do Atendente Virtual, e a página dele leva a esta |
 | `src/config.ts` | e-mail, WhatsApp, IDs dos parceiros de anúncio, dados da empresa e `indexar` |
-| `src/components/` | uma seção por componente; `Rastreamento` (consentimento e parceiros), `ConsentBanner` e `WhatsAppButton`. As seções só da página do atendimento ficam em `src/components/atendimento/`, as da consultoria, em `src/components/consultoria/`, e as dos avisos, em `src/components/avisos/`. O celular do hero (`atendimento/Celular.astro`) recebe a conversa, nos tipos de `src/lib/conversa.ts` |
-| `src/pages/` | a página inicial, a do atendimento, a da consultoria, a dos avisos, a política de privacidade, a 404 e o `robots.txt` |
+| `src/components/` | uma seção por componente; `Rastreamento` (consentimento e parceiros), `ConsentBanner` e `WhatsAppButton`. As seções só da página do Atendente Virtual ficam em `src/components/atendimento/`, as da consultoria, em `src/components/consultoria/`, e as dos avisos, em `src/components/avisos/`. O celular do hero (`atendimento/Celular.astro`) recebe a conversa, nos tipos de `src/lib/conversa.ts` |
+| `src/pages/` | a página inicial, a do Atendente Virtual, a da consultoria, a dos avisos, a política de privacidade, a 404 e o `robots.txt` |
 | `src/assets/` | os recortes do logo e as fotos da equipe |
-| `public/videos/` | o vídeo da página do atendimento e o pôster dele; o preview do link da página é o `public/og-atendimento.png`, e o da dos avisos, o `public/og-avisos.png` |
+| `public/videos/` | o vídeo da página do Atendente Virtual e o pôster dele; o preview do link da página é o `public/og-atendimento.png`, e o da dos avisos, o `public/og-avisos.png` |
 | `scripts/recortar-logo.py` | gera os recortes, o favicon e o `og.jpg` a partir de `design/logo-original.jpeg` |
 
 ## Como trabalhar
@@ -53,11 +53,13 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
   produto, que eles mantêm. A SmartADV é antes de tudo uma consultoria (organizar, ganhar escala e a transformação
   digital), e a tecnologia é o instrumento dela: a home e o menu põem a consultoria na frente. Ela fala com dois
   públicos, o escritório que já existe e quem vai abrir o seu. Para o segundo, ainda sem uma página nem um pacote
-  próprio, o texto promete só o que a consultoria já entrega, e a porta é o diagnóstico gratuito. A IA das perguntas
-  fora do menu aparece só na página do atendimento. Ela, os lembretes de audiência e perícia e o aviso de andamento
-  novo fazem parte da mensalidade, e só são ligados com a autorização do escritório; o aviso de processo sem novidade
-  é um adicional, orçado no diagnóstico. O golpe do falso advogado aparece sem a promessa de que os avisos o impedem:
-  eles acostumam o cliente ao canal oficial do escritório.
+  próprio, o texto promete só o que a consultoria já entrega, e a porta é o diagnóstico gratuito. A mensalidade é o
+  Atendente Virtual, com quatro funções: a consulta do processo, a IA das dúvidas recorrentes, os lembretes de
+  audiência e perícia e o aviso de andamento novo. A IA é citada pelo nome só na página do Atendente Virtual, e ela e
+  os avisos só são ligados com a autorização do escritório; o aviso de processo sem novidade é um adicional, orçado no
+  diagnóstico. A implantação (a plataforma, a configuração e o treinamento) não é a mensalidade: é orçada no
+  diagnóstico. O golpe do falso advogado aparece na página dos avisos e na do Atendente Virtual, sem a promessa de que
+  os avisos o impedem: eles acostumam o cliente ao canal oficial do escritório.
 - **Sem preço:** o site não mostra valores, nem no texto, nem nos dados estruturados (`offers`), nem na imagem de
   preview. O investimento é "definido no diagnóstico gratuito", conforme o tamanho do escritório, e o modelo vai em
   palavras: uma mensalidade fixa. Como entrar no repositório já é publicar, um valor também não entra em commit, PR

@@ -113,20 +113,12 @@ export const tecnologia = {
   texto: 'Produtos que tiram da equipe o trabalho repetitivo, integrados às ferramentas que o escritório já usa.',
   produtos: [
     {
-      nome: 'Consulta processual no WhatsApp',
+      nome: 'Atendente Virtual',
       texto:
-        'O cliente consulta andamento, audiência e perícia a qualquer hora, no WhatsApp do próprio escritório. ' +
-        'Integrado ao sistema de gestão jurídica e à plataforma de atendimento: quando não encontra a informação, ' +
-        'passa a conversa para a equipe.',
-      link: { href: '/atendimento', texto: 'Conheça o atendimento →' },
-    },
-    {
-      nome: 'Avisos ao cliente no WhatsApp',
-      texto:
-        'O escritório avisa o cliente antes de ele perguntar: o andamento novo no processo, os lembretes da audiência e ' +
-        'da perícia e o aviso de que não há novidade. Sempre pelo WhatsApp oficial, o que deixa menos espaço para o ' +
-        'golpe do falso advogado.',
-      link: { href: '/avisos', texto: 'Conheça os avisos →' },
+        'Responde ao cliente no WhatsApp do escritório, a qualquer hora: o andamento, a audiência, a perícia e as ' +
+        'dúvidas recorrentes. E avisa antes de ele perguntar: o andamento novo e os lembretes da audiência e da ' +
+        'perícia, sempre pelo WhatsApp oficial. O que ele não resolve vai para a equipe.',
+      link: { href: '/atendimento', texto: 'Conheça o Atendente Virtual →' },
     },
     {
       nome: 'Automação de fluxos de trabalho',

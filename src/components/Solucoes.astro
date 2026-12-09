@@ -50,7 +50,7 @@ import { linkDeContato } from '../lib/contato';
       <h3 class="mt-4 font-serif text-3xl font-semibold text-white">{tecnologia.titulo}</h3>
       <p class="mt-4 max-w-3xl leading-relaxed text-nevoa">{tecnologia.texto}</p>
 
-      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
         {
           tecnologia.produtos.map(({ nome, texto, link }) => (
             <div class="flex flex-col rounded-sm border border-white/10 p-6 sm:p-8">
