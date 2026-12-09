@@ -1,8 +1,9 @@
 /**
  * Os textos da página do atendimento no WhatsApp (/atendimento), a página da campanha. Só o que a SmartADV entrega
- * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu e os avisos ao cliente aparecem sempre como
- * adicionais: ficam fora dos planos e só são ligados com a autorização do escritório. Os avisos têm a página deles
- * (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela.
+ * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu, os lembretes e o aviso de andamento novo fazem
+ * parte da mensalidade, e só são ligados com a autorização do escritório; o aviso de processo sem novidade é um
+ * adicional. Os avisos têm a página deles (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela. A
+ * página não mostra preço: o investimento é definido no diagnóstico.
  */
 import type { Resultados } from './site';
 
@@ -19,7 +20,7 @@ export const hero = {
     'Seu cliente fala com o WhatsApp do escritório, e a equipe toda atende num lugar só. Andamento, audiência e ' +
     'perícia são informados automaticamente, a qualquer hora, e uma IA pode responder às outras dúvidas. Nós ' +
     'configuramos tudo e treinamos a equipe.',
-  detalhe: 'A partir de R$ 69,90/mês · pronto em até 30 dias',
+  detalhe: 'Pronto em até 30 dias · investimento definido no diagnóstico gratuito',
 };
 
 // A conversa do celular do hero: ilustração, com dados fictícios
@@ -251,18 +252,19 @@ export const ia = [
   {
     titulo: 'O escritório decide',
     texto:
-      'É opcional: só é ligada com a autorização do escritório, numa faixa de perguntas por mês, à parte do plano. Os ' +
-      'preços estão nos planos, abaixo.',
+      'Faz parte da mensalidade, com um limite de perguntas por mês, e só é ligada com a autorização do escritório.',
   },
 ];
 
-// A seção do adicional dos avisos ao cliente. Os três avisos vêm de src/data/avisos.ts, os mesmos da página deles
+// A seção dos avisos ao cliente. Os três avisos vêm de src/data/avisos.ts, os mesmos da página deles
 export const avisos = {
   titulo: 'O escritório avisa antes de o cliente perguntar',
   texto:
     'Com os avisos ao cliente, as notícias do processo chegam pelo WhatsApp oficial do escritório, sem o cliente ' +
     'precisar perguntar. E o cliente bem informado fica menos exposto ao golpe do falso advogado.',
-  nota: 'É um adicional, orçado no diagnóstico e ligado só com a autorização do escritório.',
+  nota:
+    'O aviso de andamento novo e os lembretes fazem parte da mensalidade. O aviso de processo sem novidade é um ' +
+    'adicional, orçado no diagnóstico. Todos só são ligados com a autorização do escritório.',
   link: { href: '/avisos', texto: 'Conheça os avisos ao cliente e o golpe do falso advogado →' },
 };
 
@@ -324,11 +326,15 @@ export const prova: Resultados | null = {
 export const transparencia = [
   {
     titulo: 'Preço fixo por mês',
-    texto: 'Sem cobrança por consulta. Se o mês passar da cota, as consultas seguintes vão para a equipe, sem custo extra.',
+    texto:
+      'Sem cobrança por consulta nem custo extra. Se o mês passar do limite do plano, as consultas e as perguntas à ' +
+      'IA vão para a equipe, e os avisos param de sair, até o mês seguinte.',
   },
   {
     titulo: 'Aviso antes do limite',
-    texto: 'Avisamos por e-mail quando o uso do mês chega a 80%, 90% e 100% da cota. O plano maior vale em até 1 dia útil.',
+    texto:
+      'Avisamos por e-mail quando o uso do mês chega a 80%, 90% e 100% de cada limite do plano. O plano maior vale ' +
+      'em até 1 dia útil.',
   },
   {
     titulo: 'Relatório de uso todo mês',
@@ -350,40 +356,24 @@ export const transparencia = [
   },
 ];
 
-// As faixas do aditivo ao contrato. O preço é em reais por mês.
-export const planos = {
-  itens: [
-    { nome: 'Starter', preco: 69.9, cota: '200', publico: 'Para escritórios que estão começando' },
-    { nome: 'Basic', preco: 129.9, cota: '500', publico: 'Para escritórios em crescimento' },
-    { nome: 'Plus', preco: 199.9, cota: '1.000', publico: 'Para escritórios com muitos clientes' },
-    { nome: 'Pro', preco: 290, cota: '3.000', publico: 'Para escritórios de alto volume' },
-  ],
+// A seção do investimento, sem valores: a mensalidade é definida no diagnóstico, e o site não mostra preço
+export const investimento = {
   inclui: [
     'Consulta de andamento, audiência e perícia',
+    'Respostas da IA às perguntas fora do menu',
+    'Lembretes de audiência e perícia ao cliente',
+    'Aviso ao cliente de andamento novo no processo',
     'Relatório de uso todo mês',
-    'Aviso de uso da cota por e-mail',
-    'Sem cobrança por consulta',
+    'Aviso por e-mail antes do limite',
   ],
-  // As faixas de IA, à parte do plano de consultas. A pergunta conta mesmo quando a IA passa a conversa para a equipe,
-  // como no contrato, e o texto diz isso para o escritório não estranhar o uso da cota
-  ia: {
-    titulo: 'Adicional de IA',
-    texto:
-      'Somado ao plano, conforme o volume de perguntas fora do menu. Cada mensagem que passa pela IA conta uma ' +
-      'pergunta, inclusive quando ela passa a conversa para a equipe.',
-    itens: [
-      { nome: 'Starter', preco: 39.9, cota: '100' },
-      { nome: 'Basic', preco: 69.9, cota: '300' },
-      { nome: 'Plus', preco: 99.9, cota: '500' },
-      { nome: 'Pro', preco: 149.9, cota: '1.000' },
-    ],
-  },
-  adicional:
-    'A IA e os avisos ao cliente são adicionais, ligados só com a autorização do escritório. Os avisos são orçados no ' +
-    'diagnóstico.',
+  // O que o WhatsApp cobra por aviso fica dito aqui, para o escritório não ler "inclui" como "sem mais nada a pagar"
+  iaEAvisos:
+    'A IA e os avisos ao cliente só são ligados com a autorização do escritório. O aviso de que o processo segue ' +
+    'sem novidade é um adicional, orçado no mesmo diagnóstico. Cada aviso é uma mensagem que o escritório inicia, ' +
+    'e o WhatsApp a cobra à parte, na conta do escritório.',
   consulta:
     'Consulta é cada pedido de andamento, audiência ou perícia que um cliente faz ao assistente. No diagnóstico, ' +
-    'estimamos o plano pelo volume de clientes do escritório.',
+    'estimamos o plano pelo volume de clientes do escritório, e não há cobrança por consulta.',
   nota:
     'A implantação é orçada no diagnóstico gratuito, conforme o tamanho do escritório. A plataforma de atendimento e o ' +
     'sistema de gestão são contratados em nome do escritório, direto com cada fornecedor.',
@@ -393,8 +383,8 @@ export const perguntas = [
   {
     pergunta: 'Meu cliente vai conversar com um robô?',
     resposta:
-      'Só para o que um robô faz bem: informar o andamento, a data da audiência e a da perícia e, com o adicional de ' +
-      'IA, responder às dúvidas mais comuns. Para todo o resto, e sempre que o assistente não encontra a informação, a ' +
+      'Só para o que um robô faz bem: informar o andamento, a data da audiência e a da perícia e, com a IA ' +
+      'ligada, responder às dúvidas mais comuns. Para todo o resto, e sempre que o assistente não encontra a informação, a ' +
       'conversa vai para uma pessoa da equipe.',
   },
   {
@@ -407,8 +397,8 @@ export const perguntas = [
   {
     pergunta: 'O escritório pode avisar o cliente antes de ele perguntar?',
     resposta:
-      'Pode, com o adicional de avisos ao cliente: o aviso de uma resposta nova no processo, os lembretes da audiência ' +
-      'e da perícia e o aviso de que o processo segue sem novidade, todos pelo WhatsApp oficial do escritório. É um ' +
+      'Pode. O aviso de um andamento novo no processo e os lembretes da audiência e da perícia fazem parte da ' +
+      'mensalidade, e saem pelo WhatsApp oficial do escritório. O aviso de que o processo segue sem novidade é um ' +
       'adicional, orçado no diagnóstico.',
     link: { href: '/avisos', texto: 'Conheça os avisos ao cliente →' },
   },
@@ -450,19 +440,19 @@ export const perguntas = [
       'fornecedor da IA, sem os dados dos processos, e ele entra no contrato como suboperador.',
   },
   {
-    pergunta: 'E se passar da cota do mês?',
+    pergunta: 'E se passar do limite do mês?',
     resposta:
-      'Não há cobrança extra. Avisamos em 80%, 90% e 100% da cota; a partir daí, as consultas do mês vão para a equipe, ' +
-      'até o mês seguinte ou a mudança para o plano maior, que vale em até 1 dia útil.',
+      'Não há cobrança extra. Avisamos em 80%, 90% e 100% de cada limite do plano. A partir daí, as consultas e as ' +
+      'perguntas à IA do mês vão para a equipe, e os avisos param de sair, até o mês seguinte ou a mudança para o ' +
+      'plano maior, que vale em até 1 dia útil.',
   },
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'A mensalidade do atendimento automático vai de R$ 69,90 (até 200 consultas por mês) a R$ 290 (até 3.000), em ' +
-      'quatro planos. A implantação é orçada no diagnóstico, conforme o tamanho do escritório. A plataforma de ' +
-      'atendimento e o sistema de gestão são pagos direto aos fornecedores. A IA para as perguntas fora do menu é um ' +
-      'adicional de R$ 39,90 (até 100 perguntas por mês) a R$ 149,90 (até 1.000), e os avisos ao cliente, um ' +
-      'adicional orçado à parte.',
+      'Uma mensalidade fixa, definida no diagnóstico gratuito conforme o número de clientes do escritório. Ela ' +
+      'inclui a consulta, a IA para as perguntas fora do menu, os lembretes de audiência e perícia e o aviso de ' +
+      'andamento novo no processo. A implantação é orçada no mesmo diagnóstico, e a plataforma de atendimento e o ' +
+      'sistema de gestão são pagos direto aos fornecedores.',
   },
 ];
 

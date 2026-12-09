@@ -11,29 +11,17 @@ import Entregas from '../components/atendimento/Entregas.astro';
 import Metodologia from '../components/Metodologia.astro';
 import Resultados from '../components/Resultados.astro';
 import Transparencia from '../components/atendimento/Transparencia.astro';
-import Planos from '../components/atendimento/Planos.astro';
+import Investimento from '../components/atendimento/Investimento.astro';
 import Perguntas from '../components/atendimento/Perguntas.astro';
 import Contato from '../components/Contato.astro';
 import { config } from '../config';
-import { chamadaFinal, contato, metodologia, planos, prova, video } from '../data/atendimento';
+import { chamadaFinal, contato, metodologia, prova, video } from '../data/atendimento';
 
 const descricao =
   'Tire o atendimento do seu WhatsApp pessoal: triagem, consulta de processo a qualquer hora, IA para as dúvidas e ' +
   'equipe treinada. Pronto em até 30 dias.';
 
-function oferta(nome: string, preco: number) {
-  return {
-    '@type': 'Offer',
-    name: nome,
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: preco.toFixed(2),
-      priceCurrency: 'BRL',
-      unitText: 'mês',
-    },
-  };
-}
-
+// Sem oferta com preço: a mensalidade é definida no diagnóstico
 const servico = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -44,10 +32,6 @@ const servico = {
   areaServed: { '@type': 'Country', name: 'Brasil' },
   audience: { '@type': 'BusinessAudience', audienceType: 'Escritórios de advocacia' },
   provider: { '@type': 'Organization', name: config.nome, url: config.url },
-  offers: [
-    ...planos.itens.map(({ nome, preco }) => oferta(nome, preco)),
-    ...planos.ia.itens.map(({ nome, preco }) => oferta(`${planos.ia.titulo} ${nome}`, preco)),
-  ],
 };
 ---
 
@@ -71,7 +55,7 @@ const servico = {
   <Metodologia titulo={metodologia.titulo} />
   {prova && <Resultados dados={prova} />}
   <Transparencia />
-  <Planos />
+  <Investimento />
   <Perguntas />
   <Contato titulo={chamadaFinal.titulo} texto={chamadaFinal.texto} contato={contato} />
 </Base>

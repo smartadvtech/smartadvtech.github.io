@@ -1,8 +1,9 @@
 /**
  * Os textos da página dos avisos ao cliente no WhatsApp (/avisos), a página da campanha do golpe do falso advogado. Os
- * avisos são um adicional do atendimento no WhatsApp (/atendimento): saem do WhatsApp do escritório, e o botão do
- * aviso leva o cliente ao assistente de consulta. Sem o nome das ferramentas, e sem a promessa de que os avisos impedem
- * o golpe: eles acostumam o cliente a receber as notícias do processo pelo canal oficial do escritório.
+ * avisos fazem parte do atendimento no WhatsApp (/atendimento), menos o de processo sem novidade, que é um adicional:
+ * saem do WhatsApp do escritório, e o botão do aviso leva o cliente ao assistente de consulta. Sem o nome das
+ * ferramentas, e sem a promessa de que os avisos impedem o golpe: eles acostumam o cliente a receber as notícias do
+ * processo pelo canal oficial do escritório.
  */
 import type { Mensagem } from '../lib/conversa';
 
@@ -17,10 +18,10 @@ export const hero = {
   titulo: 'O golpe do falso advogado se aproveita do silêncio.',
   texto:
     'O golpista usa os dados públicos do processo para se passar pelo advogado e pedir dinheiro ao cliente. Com os ' +
-    'avisos ao cliente, o escritório dá as notícias antes de o cliente perguntar, sempre pelo WhatsApp oficial: a ' +
-    'resposta nova no processo, os lembretes da audiência e da perícia e, quando não há novidade, o aviso de que o ' +
+    'avisos ao cliente, o escritório dá as notícias antes de o cliente perguntar, sempre pelo WhatsApp oficial: o ' +
+    'andamento novo no processo, os lembretes da audiência e da perícia e, quando não há novidade, o aviso de que o ' +
     'processo segue em andamento.',
-  detalhe: 'Um adicional do atendimento no WhatsApp · orçado no diagnóstico gratuito',
+  detalhe: 'Parte do atendimento no WhatsApp · diagnóstico gratuito',
 };
 
 // A conversa do celular do hero: os três avisos, em dias diferentes. Ilustração, com dados fictícios: os números de
@@ -38,7 +39,7 @@ export const conversa: readonly Mensagem[] = [
   {
     de: 'aviso',
     titulo: 'Novidade no seu processo',
-    texto: 'Olá, Mariana! Há uma resposta nova do escritório no processo 0001234-87.2025.8.26.0100.',
+    texto: 'Olá, Mariana! Há um andamento novo no processo 0001234-87.2025.8.26.0100.',
     botao: 'Consultar agora',
   },
   { de: 'cliente', texto: 'Consultar agora' },
@@ -79,9 +80,9 @@ export const golpe = [
 
 export const avisos = [
   {
-    titulo: 'Resposta nova no processo',
+    titulo: 'Andamento novo no processo',
     texto:
-      'Quando a equipe publica uma resposta nova para o cliente no sistema de gestão, ele recebe o aviso com um botão ' +
+      'Quando a equipe registra um andamento novo para o cliente no sistema de gestão, ele recebe o aviso com um botão ' +
       'para consultar o processo na hora, pelo assistente do escritório.',
   },
   {
@@ -128,7 +129,7 @@ export const antesDepois = {
 export const comoFunciona = [
   {
     titulo: 'A equipe trabalha como sempre',
-    texto: 'Registra as respostas, as audiências e as perícias no sistema de gestão do escritório. Nada muda na rotina.',
+    texto: 'Registra os andamentos, as audiências e as perícias no sistema de gestão do escritório. Nada muda na rotina.',
   },
   {
     titulo: 'A SmartADV acompanha o sistema',
@@ -136,7 +137,7 @@ export const comoFunciona = [
   },
   {
     titulo: 'O cliente recebe no WhatsApp do escritório',
-    texto: 'Das 8h às 20h, e consulta o processo pelo assistente, a qualquer hora, com a resposta que a equipe escreveu.',
+    texto: 'Das 8h às 20h, e consulta o processo pelo assistente, a qualquer hora, com o texto que a equipe escreveu.',
   },
 ];
 
@@ -155,13 +156,13 @@ export const regras = [
   },
   {
     titulo: 'Uma vez só',
-    texto: 'Cada novidade vira um aviso, uma vez. A resposta apagada logo depois de publicada não chega ao cliente.',
+    texto: 'Cada novidade vira um aviso, uma vez. O andamento apagado logo depois de registrado não chega ao cliente.',
   },
   {
     titulo: 'Tudo no relatório',
     texto:
       'Os avisos do mês entram no relatório de uso, com os que não saíram e o porquê, e avisamos por e-mail perto do ' +
-      'limite da cota.',
+      'limite do mês.',
   },
   {
     titulo: 'Dados protegidos (LGPD)',
@@ -197,14 +198,14 @@ export const perguntas: { pergunta: string; resposta: string; link?: { href: str
   {
     pergunta: 'Com que frequência o cliente recebe os avisos?',
     resposta:
-      'O aviso de resposta nova sai a cada resposta que a equipe publica para o cliente. Os lembretes, 7 dias, 3 dias ' +
-      'e 1 dia antes da audiência e da perícia. O de processo sem novidade, no intervalo que o escritório escolher. ' +
-      'Todos das 8h às 20h.',
+      'O aviso de andamento novo sai a cada andamento que a equipe registra para o cliente. Os lembretes, 7 dias, ' +
+      '3 dias e 1 dia antes da audiência e da perícia. O de processo sem novidade, no intervalo que o escritório ' +
+      'escolher. Todos das 8h às 20h.',
   },
   {
-    pergunta: 'E se a equipe publicar uma resposta por engano?',
+    pergunta: 'E se a equipe registrar um andamento por engano?',
     resposta:
-      'O aviso espera alguns minutos antes de sair: a resposta apagada ou trocada nesse meio-tempo não é avisada.',
+      'O aviso espera alguns minutos antes de sair: o andamento apagado ou trocado nesse meio-tempo não é avisado.',
   },
   {
     pergunta: 'Quem escreve as mensagens?',
@@ -221,15 +222,16 @@ export const perguntas: { pergunta: string; resposta: string; link?: { href: str
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'Os avisos são um adicional do atendimento no WhatsApp, com uma cota de avisos por mês, orçado no diagnóstico ' +
-      'gratuito. Cada aviso é uma mensagem que o escritório inicia, e o WhatsApp a cobra à parte, na conta do ' +
-      'escritório na plataforma de atendimento.',
+      'O aviso de andamento novo e os lembretes da audiência e da perícia fazem parte da mensalidade do atendimento ' +
+      'no WhatsApp, com um limite de avisos por mês. O aviso de processo sem novidade é um adicional. O investimento ' +
+      'é definido no diagnóstico gratuito. Cada aviso é uma mensagem que o escritório inicia, e o WhatsApp a cobra ' +
+      'à parte, na conta do escritório na plataforma de atendimento.',
   },
   {
-    pergunta: 'E se passar da cota do mês?',
+    pergunta: 'E se passar do limite do mês?',
     resposta:
-      'Avisamos o escritório por e-mail em 80%, 90% e 100% da cota. No limite, os avisos param de sair até o mês ' +
-      'seguinte ou a mudança para uma cota maior.',
+      'Avisamos o escritório por e-mail em 80%, 90% e 100% do limite de avisos do plano. No limite, os avisos param ' +
+      'de sair até o mês seguinte ou a mudança para um plano maior.',
   },
   {
     pergunta: 'E os dados dos meus clientes?',
