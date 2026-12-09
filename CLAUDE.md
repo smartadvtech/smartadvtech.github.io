@@ -50,10 +50,14 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
 - **Conferência:** Lighthouse com acessibilidade, boas práticas e SEO em 100, no site publicado. Na prévia local, o
   canonical aponta para o domínio.
 - **Texto novo:** em português, no tom do resto do site, e só o que os sócios decidiram anunciar, pelo contexto do
-  produto, que eles mantêm. A IA das perguntas fora do menu aparece só na página do atendimento. Ela, os lembretes de
-  audiência e perícia e o aviso de andamento novo fazem parte da mensalidade, e só são ligados com a autorização do
-  escritório; o aviso de processo sem novidade é um adicional, orçado no diagnóstico. O golpe do falso advogado
-  aparece sem a promessa de que os avisos o impedem: eles acostumam o cliente ao canal oficial do escritório.
+  produto, que eles mantêm. A SmartADV é antes de tudo uma consultoria (organizar, ganhar escala e a transformação
+  digital), e a tecnologia é o instrumento dela: a home e o menu põem a consultoria na frente. Ela fala com dois
+  públicos, o escritório que já existe e quem vai abrir o seu. Para o segundo, ainda sem uma página nem um pacote
+  próprio, o texto promete só o que a consultoria já entrega, e a porta é o diagnóstico gratuito. A IA das perguntas
+  fora do menu aparece só na página do atendimento. Ela, os lembretes de audiência e perícia e o aviso de andamento
+  novo fazem parte da mensalidade, e só são ligados com a autorização do escritório; o aviso de processo sem novidade
+  é um adicional, orçado no diagnóstico. O golpe do falso advogado aparece sem a promessa de que os avisos o impedem:
+  eles acostumam o cliente ao canal oficial do escritório.
 - **Sem preço:** o site não mostra valores, nem no texto, nem nos dados estruturados (`offers`), nem na imagem de
   preview. O investimento é "definido no diagnóstico gratuito", conforme o tamanho do escritório, e o modelo vai em
   palavras: uma mensalidade fixa. Como entrar no repositório já é publicar, um valor também não entra em commit, PR
