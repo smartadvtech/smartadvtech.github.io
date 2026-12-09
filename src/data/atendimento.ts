@@ -1,25 +1,29 @@
 /**
- * Os textos da página do atendimento no WhatsApp (/atendimento), a página da campanha. Só o que a SmartADV entrega
- * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu, os lembretes e o aviso de andamento novo fazem
- * parte da mensalidade, e só são ligados com a autorização do escritório; o aviso de processo sem novidade é um
- * adicional. Os avisos têm a página deles (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela. A
- * página não mostra preço: o investimento é definido no diagnóstico.
+ * Os textos da página do Atendente Virtual (/atendimento), a página da campanha. O endereço continua o de antes: é o
+ * link da bio e o das peças já publicadas. Só o que a SmartADV entrega hoje, sem o nome das ferramentas.
+ *
+ * O Atendente Virtual é a mensalidade, com quatro funções: a consulta do processo, a IA das dúvidas recorrentes, os
+ * lembretes de audiência e perícia e o aviso de andamento novo. A IA e os avisos só são ligados com a autorização do
+ * escritório; o aviso de processo sem novidade é um adicional. A implantação (a plataforma, a configuração e o
+ * treinamento) é da consultoria, orçada no diagnóstico. Os avisos têm a página deles (/avisos, em src/data/avisos.ts),
+ * com o golpe do falso advogado, e aqui fica a chamada para ela. A página não mostra preço: o investimento é definido
+ * no diagnóstico. A transcrição do vídeo repete o que está na tela, e por isso ainda fala em "assistente".
  */
 import type { Resultados } from './site';
 
 export const contato = {
-  mensagem: 'Olá! Vi a página do atendimento no WhatsApp e quero um diagnóstico gratuito.',
-  assunto: 'Diagnóstico do atendimento no WhatsApp',
+  mensagem: 'Olá! Vi a página do Atendente Virtual e quero um diagnóstico gratuito.',
+  assunto: 'Diagnóstico do Atendente Virtual',
   rastrear: 'atendimento',
 };
 
 export const hero = {
-  eyebrow: 'Atendimento no WhatsApp para escritórios de advocacia',
+  eyebrow: 'Atendente Virtual para escritórios de advocacia',
   titulo: 'Tire o atendimento do seu WhatsApp pessoal.',
   texto:
-    'Seu cliente fala com o WhatsApp do escritório, e a equipe toda atende num lugar só. Andamento, audiência e ' +
-    'perícia são informados automaticamente, a qualquer hora, e uma IA pode responder às outras dúvidas. Nós ' +
-    'configuramos tudo e treinamos a equipe.',
+    'O Atendente Virtual responde ao seu cliente no WhatsApp do escritório, a qualquer hora: o andamento, a ' +
+    'audiência, a perícia e as dúvidas recorrentes. E avisa antes de ele perguntar. Nós implantamos a base e ' +
+    'treinamos a equipe.',
   detalhe: 'Pronto em até 30 dias · investimento definido no diagnóstico gratuito',
 };
 
@@ -59,8 +63,10 @@ export const dores = [
     texto: 'Sem padrão nem prazo de resposta, a demora vira cobrança, reclamação e avaliação ruim.',
   },
   {
-    titulo: 'Nenhum número',
-    texto: 'Ninguém sabe quantos atendimentos o escritório faz por mês, nem quanto tempo eles tomam.',
+    titulo: 'Golpistas em nome do escritório',
+    texto:
+      'Com os dados públicos do processo, o golpista se passa pelo advogado e pede dinheiro ao cliente, que não sabe ' +
+      'por onde o escritório fala.',
   },
 ];
 
@@ -71,7 +77,7 @@ export const antesDepois = [
   },
   {
     antes: 'Você responde à noite, no fim de semana e nas férias',
-    depois: 'O assistente informa andamento, audiência e perícia a qualquer hora',
+    depois: 'O Atendente Virtual informa andamento, audiência e perícia a qualquer hora',
   },
   {
     antes: 'Cada um responde de um jeito, quando dá',
@@ -82,10 +88,55 @@ export const antesDepois = [
     depois: 'O histórico fica com o escritório, mesmo quando alguém sai',
   },
   {
+    antes: 'O cliente só tem notícia do processo quando pergunta',
+    depois: 'O aviso de andamento novo e os lembretes da audiência e da perícia, sempre pelo WhatsApp oficial',
+  },
+  {
     antes: 'Ninguém sabe quanto o atendimento consome',
     depois: 'Um relatório de uso todo mês',
   },
 ];
+
+// As quatro funções da mensalidade, lado a lado: é o que o escritório contrata como Atendente Virtual
+export const funcoes = {
+  titulo: 'O que o Atendente Virtual faz',
+  texto:
+    'Quatro funções numa mensalidade só, no WhatsApp do escritório, com a equipe por perto para o que ele não ' +
+    'resolver.',
+  itens: [
+    {
+      titulo: 'Consulta do processo',
+      texto:
+        'O cliente consulta o andamento, a data da audiência e a da perícia a qualquer hora, e recebe o texto que a ' +
+        'equipe escreveu para ele, e não o andamento técnico do tribunal.',
+    },
+    {
+      titulo: 'Respostas às dúvidas recorrentes',
+      texto:
+        'Uma IA responde às perguntas fora do menu, a partir de uma base de respostas ajustada ao escritório. Na ' +
+        'dúvida, passa a conversa para a equipe.',
+    },
+    {
+      titulo: 'Lembretes da audiência e da perícia',
+      texto: 'O cliente recebe o lembrete 7 dias, 3 dias e 1 dia antes, com a data, a hora e o local.',
+    },
+    {
+      titulo: 'Aviso de andamento novo',
+      texto:
+        'Quando a equipe registra um andamento novo para o cliente, ele recebe o aviso, com um botão para consultar ' +
+        'o processo na hora.',
+    },
+  ],
+  // O golpe aparece sem a promessa de que os avisos o impedem: eles acostumam o cliente ao canal oficial
+  golpe:
+    'Com os avisos, as notícias do processo chegam sempre pelo WhatsApp oficial do escritório, e o cliente se ' +
+    'acostuma a recebê-las por ali. Assim, a “notícia boa” que o golpista manda de um número desconhecido chama a ' +
+    'atenção.',
+  nota:
+    'A IA e os avisos só são ligados com a autorização do escritório, que aprova as respostas e o texto de cada ' +
+    'aviso. O aviso de que o processo segue sem novidade é um adicional, orçado no diagnóstico.',
+  link: { href: '/avisos', texto: 'Veja como o golpe funciona e os avisos ao cliente →' },
+};
 
 export const comoFunciona = [
   {
@@ -99,7 +150,7 @@ export const comoFunciona = [
   {
     titulo: 'Recebe a resposta em segundos',
     texto:
-      'O assistente consulta o sistema de gestão do escritório e responde com o texto que a equipe escreveu para o ' +
+      'O Atendente Virtual consulta o sistema de gestão do escritório e responde com o texto que a equipe escreveu ' +
       'cliente, e não com o andamento técnico do tribunal. Se não encontrar, passa a conversa para uma pessoa.',
   },
 ];
@@ -240,34 +291,6 @@ export const demonstracao = {
     'mensagens reais, e os nomes e os números de processo são fictícios.',
 };
 
-export const ia = [
-  {
-    titulo: 'Respostas do seu escritório',
-    texto: 'A IA responde a partir de uma base de respostas preparada pela SmartADV e ajustada ao seu escritório.',
-  },
-  {
-    titulo: 'Na dúvida, passa para a equipe',
-    texto: 'Quando a resposta não está na base, ou a IA fica em dúvida, a conversa vai para uma pessoa da equipe.',
-  },
-  {
-    titulo: 'O escritório decide',
-    texto:
-      'Faz parte da mensalidade, com um limite de perguntas por mês, e só é ligada com a autorização do escritório.',
-  },
-];
-
-// A seção dos avisos ao cliente. Os três avisos vêm de src/data/avisos.ts, os mesmos da página deles
-export const avisos = {
-  titulo: 'O escritório avisa antes de o cliente perguntar',
-  texto:
-    'Com os avisos ao cliente, as notícias do processo chegam pelo WhatsApp oficial do escritório, sem o cliente ' +
-    'precisar perguntar. E o cliente bem informado fica menos exposto ao golpe do falso advogado.',
-  nota:
-    'O aviso de andamento novo e os lembretes fazem parte da mensalidade. O aviso de processo sem novidade é um ' +
-    'adicional, orçado no diagnóstico. Todos só são ligados com a autorização do escritório.',
-  link: { href: '/avisos', texto: 'Conheça os avisos ao cliente e o golpe do falso advogado →' },
-};
-
 export const entregas = [
   {
     titulo: 'Plataforma de atendimento',
@@ -284,8 +307,9 @@ export const entregas = [
     texto: 'Um menu que entende o que o cliente quer e leva a conversa para a pessoa certa.',
   },
   {
-    titulo: 'Consulta processual automática',
-    texto: 'Andamento, audiência e perícia direto do sistema de gestão do escritório, a qualquer hora.',
+    titulo: 'As respostas e os avisos do escritório',
+    texto:
+      'A base de respostas da IA e o texto de cada aviso, preparados pela SmartADV e aprovados pelo escritório.',
   },
   {
     titulo: 'Equipe treinada',
@@ -352,7 +376,7 @@ export const transparencia = [
   },
   {
     titulo: 'Sempre uma pessoa por perto',
-    texto: 'O que o assistente não resolve vai para a equipe. O cliente nunca fica sem resposta.',
+    texto: 'O que o Atendente Virtual não resolve vai para a equipe. O cliente nunca fica sem resposta.',
   },
 ];
 
@@ -360,7 +384,7 @@ export const transparencia = [
 export const investimento = {
   inclui: [
     'Consulta de andamento, audiência e perícia',
-    'Respostas da IA às perguntas fora do menu',
+    'Respostas da IA às dúvidas recorrentes',
     'Lembretes de audiência e perícia ao cliente',
     'Aviso ao cliente de andamento novo no processo',
     'Relatório de uso todo mês',
@@ -372,8 +396,8 @@ export const investimento = {
     'sem novidade é um adicional, orçado no mesmo diagnóstico. Cada aviso é uma mensagem que o escritório inicia, ' +
     'e o WhatsApp a cobra à parte, na conta do escritório.',
   consulta:
-    'Consulta é cada pedido de andamento, audiência ou perícia que um cliente faz ao assistente. No diagnóstico, ' +
-    'estimamos o plano pelo volume de clientes do escritório, e não há cobrança por consulta.',
+    'Consulta é cada pedido de andamento, audiência ou perícia que um cliente faz ao Atendente Virtual. No ' +
+    'diagnóstico, estimamos o plano pelo volume de clientes do escritório, e não há cobrança por consulta.',
   nota:
     'A implantação é orçada no diagnóstico gratuito, conforme o tamanho do escritório. A plataforma de atendimento e o ' +
     'sistema de gestão são contratados em nome do escritório, direto com cada fornecedor.',
@@ -384,8 +408,8 @@ export const perguntas = [
     pergunta: 'Meu cliente vai conversar com um robô?',
     resposta:
       'Só para o que um robô faz bem: informar o andamento, a data da audiência e a da perícia e, com a IA ' +
-      'ligada, responder às dúvidas mais comuns. Para todo o resto, e sempre que o assistente não encontra a informação, a ' +
-      'conversa vai para uma pessoa da equipe.',
+      'ligada, responder às dúvidas mais comuns. Para todo o resto, e sempre que o Atendente Virtual não encontra a ' +
+      'informação, a conversa vai para uma pessoa da equipe.',
   },
   {
     pergunta: 'E se a IA não souber responder?',
@@ -395,11 +419,11 @@ export const perguntas = [
       'base é ajustada sempre que o escritório pedir.',
   },
   {
-    pergunta: 'O escritório pode avisar o cliente antes de ele perguntar?',
+    pergunta: 'O Atendente Virtual impede o golpe do falso advogado?',
     resposta:
-      'Pode. O aviso de um andamento novo no processo e os lembretes da audiência e da perícia fazem parte da ' +
-      'mensalidade, e saem pelo WhatsApp oficial do escritório. O aviso de que o processo segue sem novidade é um ' +
-      'adicional, orçado no diagnóstico.',
+      'Não há como impedir que um golpista mande mensagem ao cliente. O que os avisos fazem é acostumar o cliente a ' +
+      'receber as notícias do processo pelo número oficial do escritório: assim, a “notícia boa” que chega de um ' +
+      'número desconhecido chama a atenção.',
     link: { href: '/avisos', texto: 'Conheça os avisos ao cliente →' },
   },
   {
@@ -423,13 +447,14 @@ export const perguntas = [
   {
     pergunta: 'Preciso de alguém de TI?',
     resposta:
-      'Não. A SmartADV cuida da parte técnica do começo ao fim e monitora o funcionamento do assistente todos os dias.',
+      'Não. A SmartADV cuida da parte técnica do começo ao fim e monitora o funcionamento do Atendente Virtual ' +
+      'todos os dias.',
   },
   {
     pergunta: 'E se o cliente mandar um áudio?',
     resposta:
-      'O assistente pede que o cliente escolha uma opção do menu ou passa a conversa para a equipe, como o escritório ' +
-      'preferir.',
+      'O Atendente Virtual pede que o cliente escolha uma opção do menu ou passa a conversa para a equipe, como o ' +
+      'escritório preferir.',
   },
   {
     pergunta: 'E os dados dos meus clientes?',
@@ -449,10 +474,10 @@ export const perguntas = [
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'Uma mensalidade fixa, definida no diagnóstico gratuito conforme o número de clientes do escritório. Ela ' +
-      'inclui a consulta, a IA para as perguntas fora do menu, os lembretes de audiência e perícia e o aviso de ' +
-      'andamento novo no processo. A implantação é orçada no mesmo diagnóstico, e a plataforma de atendimento e o ' +
-      'sistema de gestão são pagos direto aos fornecedores.',
+      'Uma mensalidade fixa, a do Atendente Virtual, definida no diagnóstico gratuito conforme o número de clientes ' +
+      'do escritório. Ela inclui a consulta, a IA para as dúvidas recorrentes, os lembretes de audiência e perícia ' +
+      'e o aviso de andamento novo no processo. A implantação é orçada no mesmo diagnóstico, e a plataforma de ' +
+      'atendimento e o sistema de gestão são pagos direto aos fornecedores.',
   },
 ];
 

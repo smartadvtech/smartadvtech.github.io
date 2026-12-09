@@ -5,8 +5,7 @@ import Dores from '../components/atendimento/Dores.astro';
 import AntesDepois from '../components/atendimento/AntesDepois.astro';
 import ComoFunciona from '../components/atendimento/ComoFunciona.astro';
 import Demonstracao from '../components/atendimento/Demonstracao.astro';
-import Ia from '../components/atendimento/Ia.astro';
-import Avisos from '../components/atendimento/Avisos.astro';
+import Funcoes from '../components/atendimento/Funcoes.astro';
 import Entregas from '../components/atendimento/Entregas.astro';
 import Metodologia from '../components/Metodologia.astro';
 import Resultados from '../components/Resultados.astro';
@@ -18,14 +17,14 @@ import { config } from '../config';
 import { chamadaFinal, contato, metodologia, prova, video } from '../data/atendimento';
 
 const descricao =
-  'Tire o atendimento do seu WhatsApp pessoal: triagem, consulta de processo a qualquer hora, IA para as dúvidas e ' +
-  'equipe treinada. Pronto em até 30 dias.';
+  'O Atendente Virtual responde ao seu cliente no WhatsApp do escritório, a qualquer hora, e avisa antes de ele ' +
+  'perguntar. Com a equipe treinada, pronto em até 30 dias.';
 
 // Sem oferta com preço: a mensalidade é definida no diagnóstico
 const servico = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Atendimento no WhatsApp para escritórios de advocacia',
+  name: 'Atendente Virtual para escritórios de advocacia',
   serviceType: 'Atendimento ao cliente no WhatsApp',
   description: descricao,
   url: new URL('/atendimento', config.url).href,
@@ -36,7 +35,7 @@ const servico = {
 ---
 
 <Base
-  titulo="Atendimento no WhatsApp para escritórios de advocacia · SmartADV"
+  titulo="Atendente Virtual para escritórios de advocacia · SmartADV"
   descricao={descricao}
   imagem="/og-atendimento.png"
   campanha
@@ -49,8 +48,7 @@ const servico = {
   <AntesDepois />
   <ComoFunciona />
   {video && <Demonstracao video={video} />}
-  <Ia />
-  <Avisos />
+  <Funcoes />
   <Entregas />
   <Metodologia titulo={metodologia.titulo} />
   {prova && <Resultados dados={prova} />}
