@@ -326,11 +326,15 @@ export const prova: Resultados | null = {
 export const transparencia = [
   {
     titulo: 'Preço fixo por mês',
-    texto: 'Sem cobrança por consulta. Se o mês passar da cota, as consultas seguintes vão para a equipe, sem custo extra.',
+    texto:
+      'Sem cobrança por consulta nem custo extra. Se o mês passar do limite do plano, as consultas e as perguntas à ' +
+      'IA vão para a equipe, e os avisos param de sair, até o mês seguinte.',
   },
   {
     titulo: 'Aviso antes do limite',
-    texto: 'Avisamos por e-mail quando o uso do mês chega a 80%, 90% e 100% da cota. O plano maior vale em até 1 dia útil.',
+    texto:
+      'Avisamos por e-mail quando o uso do mês chega a 80%, 90% e 100% de cada limite do plano. O plano maior vale ' +
+      'em até 1 dia útil.',
   },
   {
     titulo: 'Relatório de uso todo mês',
@@ -360,7 +364,7 @@ export const investimento = {
     'Lembretes de audiência e perícia ao cliente',
     'Aviso ao cliente de andamento novo no processo',
     'Relatório de uso todo mês',
-    'Aviso de uso da cota por e-mail',
+    'Aviso por e-mail antes do limite',
   ],
   // O que o WhatsApp cobra por aviso fica dito aqui, para o escritório não ler "inclui" como "sem mais nada a pagar"
   iaEAvisos:
@@ -436,7 +440,7 @@ export const perguntas = [
       'fornecedor da IA, sem os dados dos processos, e ele entra no contrato como suboperador.',
   },
   {
-    pergunta: 'E se passar da cota do mês?',
+    pergunta: 'E se passar do limite do mês?',
     resposta:
       'Não há cobrança extra. Avisamos em 80%, 90% e 100% de cada limite do plano. A partir daí, as consultas e as ' +
       'perguntas à IA do mês vão para a equipe, e os avisos param de sair, até o mês seguinte ou a mudança para o ' +

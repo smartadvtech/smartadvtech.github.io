@@ -162,7 +162,7 @@ export const regras = [
     titulo: 'Tudo no relatório',
     texto:
       'Os avisos do mês entram no relatório de uso, com os que não saíram e o porquê, e avisamos por e-mail perto do ' +
-      'limite da cota.',
+      'limite do mês.',
   },
   {
     titulo: 'Dados protegidos (LGPD)',
@@ -228,10 +228,10 @@ export const perguntas: { pergunta: string; resposta: string; link?: { href: str
       'à parte, na conta do escritório na plataforma de atendimento.',
   },
   {
-    pergunta: 'E se passar da cota do mês?',
+    pergunta: 'E se passar do limite do mês?',
     resposta:
-      'Avisamos o escritório por e-mail em 80%, 90% e 100% da cota. No limite, os avisos param de sair até o mês ' +
-      'seguinte ou a mudança para um plano maior.',
+      'Avisamos o escritório por e-mail em 80%, 90% e 100% do limite de avisos do plano. No limite, os avisos param ' +
+      'de sair até o mês seguinte ou a mudança para um plano maior.',
   },
   {
     pergunta: 'E os dados dos meus clientes?',
