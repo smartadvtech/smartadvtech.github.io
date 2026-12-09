@@ -1,9 +1,9 @@
 /**
  * Os textos da página do atendimento no WhatsApp (/atendimento), a página da campanha. Só o que a SmartADV entrega
- * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu e os avisos ao cliente aparecem sempre como
- * adicionais: ficam fora dos planos e só são ligados com a autorização do escritório. Os avisos têm a página deles
- * (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela. A página não mostra preço: o investimento é
- * definido no diagnóstico.
+ * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu, os lembretes e o aviso de resposta nova fazem
+ * parte da mensalidade, e só são ligados com a autorização do escritório; o aviso de processo sem novidade é um
+ * adicional. Os avisos têm a página deles (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela. A
+ * página não mostra preço: o investimento é definido no diagnóstico.
  */
 import type { Resultados } from './site';
 
@@ -252,17 +252,19 @@ export const ia = [
   {
     titulo: 'O escritório decide',
     texto:
-      'É opcional: só é ligada com a autorização do escritório, numa faixa de perguntas por mês, à parte do plano.',
+      'Faz parte da mensalidade, com um limite de perguntas por mês, e só é ligada com a autorização do escritório.',
   },
 ];
 
-// A seção do adicional dos avisos ao cliente. Os três avisos vêm de src/data/avisos.ts, os mesmos da página deles
+// A seção dos avisos ao cliente. Os três avisos vêm de src/data/avisos.ts, os mesmos da página deles
 export const avisos = {
   titulo: 'O escritório avisa antes de o cliente perguntar',
   texto:
     'Com os avisos ao cliente, as notícias do processo chegam pelo WhatsApp oficial do escritório, sem o cliente ' +
     'precisar perguntar. E o cliente bem informado fica menos exposto ao golpe do falso advogado.',
-  nota: 'É um adicional, orçado no diagnóstico e ligado só com a autorização do escritório.',
+  nota:
+    'O aviso de resposta nova e os lembretes fazem parte da mensalidade. O aviso de processo sem novidade é um ' +
+    'adicional, orçado no diagnóstico. Todos só são ligados com a autorização do escritório.',
   link: { href: '/avisos', texto: 'Conheça os avisos ao cliente e o golpe do falso advogado →' },
 };
 
@@ -354,16 +356,20 @@ export const transparencia = [
 export const investimento = {
   inclui: [
     'Consulta de andamento, audiência e perícia',
+    'Respostas da IA às perguntas fora do menu',
+    'Lembretes de audiência e perícia ao cliente',
+    'Aviso ao cliente de resposta nova no processo',
     'Relatório de uso todo mês',
     'Aviso de uso da cota por e-mail',
-    'Sem cobrança por consulta',
   ],
-  adicional:
-    'A IA e os avisos ao cliente só são ligados com a autorização do escritório, e o que entra para cada um é ' +
-    'definido no mesmo diagnóstico.',
+  // O que o WhatsApp cobra por aviso fica dito aqui, para o escritório não ler "inclui" como "sem mais nada a pagar"
+  iaEAvisos:
+    'A IA e os avisos ao cliente só são ligados com a autorização do escritório. O aviso de que o processo segue ' +
+    'sem novidade é um adicional, orçado no mesmo diagnóstico. Cada aviso é uma mensagem que o escritório inicia, ' +
+    'e o WhatsApp a cobra à parte, na conta do escritório.',
   consulta:
     'Consulta é cada pedido de andamento, audiência ou perícia que um cliente faz ao assistente. No diagnóstico, ' +
-    'estimamos o plano pelo volume de clientes do escritório.',
+    'estimamos o plano pelo volume de clientes do escritório, e não há cobrança por consulta.',
   nota:
     'A implantação é orçada no diagnóstico gratuito, conforme o tamanho do escritório. A plataforma de atendimento e o ' +
     'sistema de gestão são contratados em nome do escritório, direto com cada fornecedor.',
@@ -373,8 +379,8 @@ export const perguntas = [
   {
     pergunta: 'Meu cliente vai conversar com um robô?',
     resposta:
-      'Só para o que um robô faz bem: informar o andamento, a data da audiência e a da perícia e, com o adicional de ' +
-      'IA, responder às dúvidas mais comuns. Para todo o resto, e sempre que o assistente não encontra a informação, a ' +
+      'Só para o que um robô faz bem: informar o andamento, a data da audiência e a da perícia e, com a IA ' +
+      'ligada, responder às dúvidas mais comuns. Para todo o resto, e sempre que o assistente não encontra a informação, a ' +
       'conversa vai para uma pessoa da equipe.',
   },
   {
@@ -387,8 +393,8 @@ export const perguntas = [
   {
     pergunta: 'O escritório pode avisar o cliente antes de ele perguntar?',
     resposta:
-      'Pode, com o adicional de avisos ao cliente: o aviso de uma resposta nova no processo, os lembretes da audiência ' +
-      'e da perícia e o aviso de que o processo segue sem novidade, todos pelo WhatsApp oficial do escritório. É um ' +
+      'Pode. O aviso de uma resposta nova no processo e os lembretes da audiência e da perícia fazem parte da ' +
+      'mensalidade, e saem pelo WhatsApp oficial do escritório. O aviso de que o processo segue sem novidade é um ' +
       'adicional, orçado no diagnóstico.',
     link: { href: '/avisos', texto: 'Conheça os avisos ao cliente →' },
   },
@@ -432,16 +438,17 @@ export const perguntas = [
   {
     pergunta: 'E se passar da cota do mês?',
     resposta:
-      'Não há cobrança extra. Avisamos em 80%, 90% e 100% da cota; a partir daí, as consultas do mês vão para a equipe, ' +
-      'até o mês seguinte ou a mudança para o plano maior, que vale em até 1 dia útil.',
+      'Não há cobrança extra. Avisamos em 80%, 90% e 100% de cada limite do plano. A partir daí, as consultas e as ' +
+      'perguntas à IA do mês vão para a equipe, e os avisos param de sair, até o mês seguinte ou a mudança para o ' +
+      'plano maior, que vale em até 1 dia útil.',
   },
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'Uma mensalidade fixa, definida no diagnóstico gratuito conforme o número de clientes do escritório. A ' +
-      'implantação é orçada no mesmo diagnóstico, conforme o tamanho do escritório. A plataforma de atendimento e o ' +
-      'sistema de gestão são pagos direto aos fornecedores. A IA para as perguntas fora do menu e os avisos ao ' +
-      'cliente entram no mesmo diagnóstico.',
+      'Uma mensalidade fixa, definida no diagnóstico gratuito conforme o número de clientes do escritório. Ela ' +
+      'inclui a consulta, a IA para as perguntas fora do menu, os lembretes de audiência e perícia e o aviso de ' +
+      'resposta nova no processo. A implantação é orçada no mesmo diagnóstico, e a plataforma de atendimento e o ' +
+      'sistema de gestão são pagos direto aos fornecedores.',
   },
 ];
 

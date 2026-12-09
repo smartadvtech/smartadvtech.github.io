@@ -28,7 +28,7 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
 | `src/data/site.ts` | os textos das seções da home |
 | `src/data/atendimento.ts` | os textos da página do atendimento no WhatsApp (`/atendimento`), a página da campanha |
 | `src/data/consultoria.ts` | os textos da página da consultoria (`/consultoria`), a campanha da organização do escritório |
-| `src/data/avisos.ts` | os textos da página dos avisos ao cliente (`/avisos`), a campanha do golpe do falso advogado. Os três avisos aparecem também na página do atendimento, de onde ela é um adicional |
+| `src/data/avisos.ts` | os textos da página dos avisos ao cliente (`/avisos`), a campanha do golpe do falso advogado. Os três avisos aparecem também na página do atendimento, de que eles fazem parte |
 | `src/config.ts` | e-mail, WhatsApp, IDs dos parceiros de anúncio, dados da empresa e `indexar` |
 | `src/components/` | uma seção por componente; `Rastreamento` (consentimento e parceiros), `ConsentBanner` e `WhatsAppButton`. As seções só da página do atendimento ficam em `src/components/atendimento/`, as da consultoria, em `src/components/consultoria/`, e as dos avisos, em `src/components/avisos/`. O celular do hero (`atendimento/Celular.astro`) recebe a conversa, nos tipos de `src/lib/conversa.ts` |
 | `src/pages/` | a página inicial, a do atendimento, a da consultoria, a dos avisos, a política de privacidade, a 404 e o `robots.txt` |
@@ -50,10 +50,10 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
 - **Conferência:** Lighthouse com acessibilidade, boas práticas e SEO em 100, no site publicado. Na prévia local, o
   canonical aponta para o domínio.
 - **Texto novo:** em português, no tom do resto do site, e só o que os sócios decidiram anunciar, pelo contexto do
-  produto, que eles mantêm. A IA das perguntas fora do menu aparece só na página do atendimento, e sempre como
-  adicional: fora dos planos e ligada só com a autorização do escritório. Os avisos ao cliente também são um adicional
-  do atendimento, orçado no diagnóstico, e o golpe do falso advogado aparece sem a promessa de que os avisos o impedem:
-  eles acostumam o cliente ao canal oficial do escritório.
+  produto, que eles mantêm. A IA das perguntas fora do menu aparece só na página do atendimento. Ela, os lembretes de
+  audiência e perícia e o aviso de resposta nova fazem parte da mensalidade, e só são ligados com a autorização do
+  escritório; o aviso de processo sem novidade é um adicional, orçado no diagnóstico. O golpe do falso advogado
+  aparece sem a promessa de que os avisos o impedem: eles acostumam o cliente ao canal oficial do escritório.
 - **Sem preço:** o site não mostra valores, nem no texto, nem nos dados estruturados (`offers`), nem na imagem de
   preview. O investimento é "definido no diagnóstico gratuito", conforme o tamanho do escritório, e o modelo vai em
   palavras: uma mensalidade fixa. Como entrar no repositório já é publicar, um valor também não entra em commit, PR
