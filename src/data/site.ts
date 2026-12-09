@@ -80,7 +80,7 @@ export const tecnologia = {
         '(BPM), e rastreáveis de ponta a ponta.',
     },
   ],
-  nota: 'Planos mensais por volume de consultas, a partir de R$ 69,90.',
+  nota: 'Mensalidade fixa, definida no diagnóstico gratuito conforme o tamanho do escritório.',
 };
 
 export const jornada = [

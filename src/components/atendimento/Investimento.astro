@@ -1,0 +1,43 @@
+---
+import Titulo from '../Titulo.astro';
+import { contato, investimento } from '../../data/atendimento';
+import { linkDeContato } from '../../lib/contato';
+---
+
+{/* Sem tabela de preços: o valor depende do tamanho do escritório e sai do diagnóstico */}
+<section id="investimento" class="bg-navy-950" aria-labelledby="investimento-titulo">
+  <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+    <Titulo
+      id="investimento-titulo"
+      tema="escuro"
+      eyebrow="Investimento"
+      titulo="Uma mensalidade fixa, do tamanho do escritório"
+      texto="O valor é definido no diagnóstico gratuito, conforme o volume de consultas que os clientes do escritório costumam fazer."
+    />
+
+    <div class="mt-14 grid gap-8 rounded-sm border border-ouro-500/30 p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div>
+        <h3 class="font-semibold text-white">A mensalidade inclui</h3>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {
+            investimento.inclui.map((item) => (
+              <li class="flex gap-3 leading-relaxed text-nevoa">
+                <svg class="mt-1 size-4 shrink-0 text-ouro-500" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <a href={linkDeContato(contato)} class="botao-ouro" data-rastrear={contato.rastrear}>Quero um diagnóstico gratuito</a>
+    </div>
+
+    <div class="mt-10 max-w-3xl space-y-3 text-sm leading-relaxed text-nevoa-suave">
+      <p>{investimento.consulta}</p>
+      <p>{investimento.adicional}</p>
+      <p>{investimento.nota}</p>
+    </div>
+  </div>
+</section>

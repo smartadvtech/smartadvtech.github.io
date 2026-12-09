@@ -2,7 +2,8 @@
  * Os textos da página do atendimento no WhatsApp (/atendimento), a página da campanha. Só o que a SmartADV entrega
  * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu e os avisos ao cliente aparecem sempre como
  * adicionais: ficam fora dos planos e só são ligados com a autorização do escritório. Os avisos têm a página deles
- * (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela.
+ * (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela. A página não mostra preço: o investimento é
+ * definido no diagnóstico.
  */
 import type { Resultados } from './site';
 
@@ -19,7 +20,7 @@ export const hero = {
     'Seu cliente fala com o WhatsApp do escritório, e a equipe toda atende num lugar só. Andamento, audiência e ' +
     'perícia são informados automaticamente, a qualquer hora, e uma IA pode responder às outras dúvidas. Nós ' +
     'configuramos tudo e treinamos a equipe.',
-  detalhe: 'A partir de R$ 69,90/mês · pronto em até 30 dias',
+  detalhe: 'Pronto em até 30 dias · investimento definido no diagnóstico gratuito',
 };
 
 // A conversa do celular do hero: ilustração, com dados fictícios
@@ -251,8 +252,8 @@ export const ia = [
   {
     titulo: 'O escritório decide',
     texto:
-      'É opcional: só é ligada com a autorização do escritório, numa faixa de perguntas por mês, à parte do plano. Os ' +
-      'preços estão nos planos, abaixo.',
+      'É opcional: só é ligada com a autorização do escritório, numa faixa de perguntas por mês, à parte do plano. A ' +
+      'faixa é definida no diagnóstico.',
   },
 ];
 
@@ -350,37 +351,20 @@ export const transparencia = [
   },
 ];
 
-// As faixas do aditivo ao contrato. O preço é em reais por mês.
-export const planos = {
-  itens: [
-    { nome: 'Starter', preco: 69.9, cota: '200', publico: 'Para escritórios que estão começando' },
-    { nome: 'Basic', preco: 129.9, cota: '500', publico: 'Para escritórios em crescimento' },
-    { nome: 'Plus', preco: 199.9, cota: '1.000', publico: 'Para escritórios com muitos clientes' },
-    { nome: 'Pro', preco: 290, cota: '3.000', publico: 'Para escritórios de alto volume' },
-  ],
+// A seção do investimento, sem valores: a mensalidade é definida no diagnóstico, e o site não mostra preço
+export const investimento = {
   inclui: [
     'Consulta de andamento, audiência e perícia',
     'Relatório de uso todo mês',
     'Aviso de uso da cota por e-mail',
     'Sem cobrança por consulta',
   ],
-  // As faixas de IA, à parte do plano de consultas. A pergunta conta mesmo quando a IA passa a conversa para a equipe,
-  // como no contrato, e o texto diz isso para o escritório não estranhar o uso da cota
-  ia: {
-    titulo: 'Adicional de IA',
-    texto:
-      'Somado ao plano, conforme o volume de perguntas fora do menu. Cada mensagem que passa pela IA conta uma ' +
-      'pergunta, inclusive quando ela passa a conversa para a equipe.',
-    itens: [
-      { nome: 'Starter', preco: 39.9, cota: '100' },
-      { nome: 'Basic', preco: 69.9, cota: '300' },
-      { nome: 'Plus', preco: 99.9, cota: '500' },
-      { nome: 'Pro', preco: 149.9, cota: '1.000' },
-    ],
-  },
+  // A pergunta conta mesmo quando a IA passa a conversa para a equipe, como no contrato, e o texto diz isso para o
+  // escritório não estranhar o uso da faixa
   adicional:
-    'A IA e os avisos ao cliente são adicionais, ligados só com a autorização do escritório. Os avisos são orçados no ' +
-    'diagnóstico.',
+    'A IA e os avisos ao cliente são adicionais, definidos no mesmo diagnóstico e ligados só com a autorização do ' +
+    'escritório. Na IA, cada mensagem que passa por ela conta uma pergunta da faixa do mês, inclusive quando ela ' +
+    'passa a conversa para a equipe.',
   consulta:
     'Consulta é cada pedido de andamento, audiência ou perícia que um cliente faz ao assistente. No diagnóstico, ' +
     'estimamos o plano pelo volume de clientes do escritório.',
@@ -458,11 +442,10 @@ export const perguntas = [
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'A mensalidade do atendimento automático vai de R$ 69,90 (até 200 consultas por mês) a R$ 290 (até 3.000), em ' +
-      'quatro planos. A implantação é orçada no diagnóstico, conforme o tamanho do escritório. A plataforma de ' +
-      'atendimento e o sistema de gestão são pagos direto aos fornecedores. A IA para as perguntas fora do menu é um ' +
-      'adicional de R$ 39,90 (até 100 perguntas por mês) a R$ 149,90 (até 1.000), e os avisos ao cliente, um ' +
-      'adicional orçado à parte.',
+      'Uma mensalidade fixa, sem cobrança por consulta, definida no diagnóstico gratuito conforme o volume de clientes ' +
+      'do escritório. A implantação é orçada no mesmo diagnóstico, conforme o tamanho do escritório. A plataforma de ' +
+      'atendimento e o sistema de gestão são pagos direto aos fornecedores. A IA para as perguntas fora do menu e os ' +
+      'avisos ao cliente são adicionais, também definidos no diagnóstico.',
   },
 ];
 

@@ -54,6 +54,10 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
   adicional: fora dos planos e ligada só com a autorização do escritório. Os avisos ao cliente também são um adicional
   do atendimento, orçado no diagnóstico, e o golpe do falso advogado aparece sem a promessa de que os avisos o impedem:
   eles acostumam o cliente ao canal oficial do escritório.
+- **Sem preço:** o site não mostra valores, nem no texto, nem nos dados estruturados (`offers`), nem na imagem de
+  preview. O investimento é "definido no diagnóstico gratuito", conforme o tamanho do escritório, e o modelo vai em
+  palavras: mensalidade fixa, sem cobrança por consulta. Como entrar no repositório já é publicar, um valor também não
+  entra em commit, PR ou comentário.
 - **Página de campanha** (como a `/atendimento`): `campanha` no `Base`, a imagem de preview própria (`imagem`) e o
   `contato` da página.
   - **O cabeçalho depende de onde a pessoa veio:** quem chega de fora (o anúncio, o Instagram, a URL digitada) vê só o
