@@ -252,8 +252,7 @@ export const ia = [
   {
     titulo: 'O escritório decide',
     texto:
-      'É opcional: só é ligada com a autorização do escritório, numa faixa de perguntas por mês, à parte do plano. A ' +
-      'faixa é definida no diagnóstico.',
+      'É opcional: só é ligada com a autorização do escritório, numa faixa de perguntas por mês, à parte do plano.',
   },
 ];
 
@@ -359,12 +358,9 @@ export const investimento = {
     'Aviso de uso da cota por e-mail',
     'Sem cobrança por consulta',
   ],
-  // A pergunta conta mesmo quando a IA passa a conversa para a equipe, como no contrato, e o texto diz isso para o
-  // escritório não estranhar o uso da faixa
   adicional:
-    'A IA e os avisos ao cliente são adicionais, definidos no mesmo diagnóstico e ligados só com a autorização do ' +
-    'escritório. Na IA, cada mensagem que passa por ela conta uma pergunta da faixa do mês, inclusive quando ela ' +
-    'passa a conversa para a equipe.',
+    'A IA e os avisos ao cliente só são ligados com a autorização do escritório, e o que entra para cada um é ' +
+    'definido no mesmo diagnóstico.',
   consulta:
     'Consulta é cada pedido de andamento, audiência ou perícia que um cliente faz ao assistente. No diagnóstico, ' +
     'estimamos o plano pelo volume de clientes do escritório.',
@@ -442,10 +438,10 @@ export const perguntas = [
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'Uma mensalidade fixa, sem cobrança por consulta, definida no diagnóstico gratuito conforme o volume de clientes ' +
-      'do escritório. A implantação é orçada no mesmo diagnóstico, conforme o tamanho do escritório. A plataforma de ' +
-      'atendimento e o sistema de gestão são pagos direto aos fornecedores. A IA para as perguntas fora do menu e os ' +
-      'avisos ao cliente são adicionais, também definidos no diagnóstico.',
+      'Uma mensalidade fixa, definida no diagnóstico gratuito conforme o número de clientes do escritório. A ' +
+      'implantação é orçada no mesmo diagnóstico, conforme o tamanho do escritório. A plataforma de atendimento e o ' +
+      'sistema de gestão são pagos direto aos fornecedores. A IA para as perguntas fora do menu e os avisos ao ' +
+      'cliente entram no mesmo diagnóstico.',
   },
 ];
 
