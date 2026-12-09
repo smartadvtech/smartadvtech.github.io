@@ -3,13 +3,48 @@
  * aqui.
  */
 
+import type { Contato } from '../lib/contato';
+
 export const hero = {
-  eyebrow: 'Consultoria e tecnologia para a advocacia',
+  eyebrow: 'Consultoria em gestão para a advocacia',
   titulo: 'Gestão jurídica inteligente. Crescimento sustentável.',
   texto:
-    'Ajudamos escritórios de advocacia a crescer, transformando operações desestruturadas em processos simples, ' +
-    'eficientes e automatizados.',
+    'Somos uma consultoria que ajuda o escritório de advocacia a se organizar, a ganhar escala e a fazer a ' +
+    'transformação digital: o escritório que já existe e quer crescer, e o que ainda vai abrir.',
 };
+
+// Os dois públicos da consultoria. Quem vai abrir o escritório ainda não tem uma página nem um pacote próprio: a porta
+// dele é o diagnóstico gratuito, com a mensagem que diz de onde ele veio, e o texto promete só o que a consultoria já
+// entrega (a fundação operacional e a estruturação comercial).
+type Porta = { eyebrow: string; titulo: string; texto: string } & (
+  | { link: { href: string; texto: string } }
+  | { contato: Contato; textoDoContato: string }
+);
+
+export const portas: Porta[] = [
+  {
+    eyebrow: 'Já tenho um escritório',
+    titulo: 'Organizar para crescer',
+    texto:
+      'Mapeamos como o escritório funciona hoje e implantamos, junto com a equipe, um plano em fases: o atendimento, ' +
+      'os prazos, os papéis e a captação de clientes. Os sócios voltam a se dedicar ao jurídico.',
+    link: { href: '/consultoria', texto: 'Conheça a consultoria →' },
+  },
+  {
+    eyebrow: 'Vou abrir o meu escritório',
+    titulo: 'Começar já organizado',
+    texto:
+      'Para quem está se formando ou vai abrir o próprio escritório: o WhatsApp do escritório numa plataforma de ' +
+      'atendimento, os prazos num sistema de gestão jurídica, os processos escritos e os canais para chegar aos ' +
+      'primeiros clientes, desde o primeiro dia.',
+    contato: {
+      mensagem: 'Olá! Vou abrir o meu escritório de advocacia e quero um diagnóstico gratuito.',
+      assunto: 'Abrir o escritório',
+      rastrear: 'abrir-escritorio',
+    },
+    textoDoContato: 'Converse com a gente →',
+  },
+];
 
 export const gargalos = [
   {
@@ -38,24 +73,44 @@ export const gargalos = [
   },
 ];
 
+// A consultoria vem primeiro, nas três frentes em que os sócios a descrevem, e a tecnologia entra como o instrumento
+// dela: os produtos ficam embaixo, como o que a consultoria implanta.
 export const consultoria = {
   titulo: 'Consultoria em gestão jurídica',
   texto:
     'Organizamos a operação do escritório (atendimento, processos, papéis e ferramentas) para que os sócios voltem a ' +
     'se dedicar ao jurídico.',
-  itens: [
-    'Diagnóstico da operação e um plano de evolução em fases',
-    'Implantação do sistema de gestão jurídica e da plataforma de atendimento no WhatsApp, com os fluxos de prazos, ' +
-      'audiências e perícias',
-    'Organograma, documentação dos processos e treinamento da equipe',
-    'Estruturação comercial: canais de captação e funil de vendas',
+  frentes: [
+    {
+      titulo: 'Organizar',
+      texto: 'Um padrão para o atendimento, os prazos e os papéis, que não depende da memória de ninguém.',
+      itens: [
+        'Diagnóstico da operação e um plano de evolução em fases',
+        'Organograma, documentação dos processos e treinamento da equipe',
+      ],
+    },
+    {
+      titulo: 'Ganhar escala',
+      texto: 'Uma equipe com autonomia e clientes novos que chegam por mais de um caminho.',
+      itens: [
+        'Estruturação comercial: canais de captação e funil de vendas',
+        'Base de conhecimento da equipe e a jornada do cliente novo',
+      ],
+    },
+    {
+      titulo: 'Transformação digital',
+      texto: 'As ferramentas certas, no nome do escritório, implantadas junto com a equipe.',
+      itens: [
+        'Sistema de gestão jurídica com os fluxos de prazos, audiências e perícias',
+        'O WhatsApp do escritório numa plataforma de atendimento, com triagem automática',
+      ],
+    },
   ],
 };
 
 export const tecnologia = {
-  titulo: 'Tecnologia para escritórios',
-  texto:
-    'Produtos que automatizam o atendimento e os fluxos de trabalho, integrados às ferramentas que o escritório já usa.',
+  titulo: 'A tecnologia que a consultoria implanta',
+  texto: 'Produtos que tiram da equipe o trabalho repetitivo, integrados às ferramentas que o escritório já usa.',
   produtos: [
     {
       nome: 'Consulta processual no WhatsApp',
@@ -63,7 +118,7 @@ export const tecnologia = {
         'O cliente consulta andamento, audiência e perícia a qualquer hora, no WhatsApp do próprio escritório. ' +
         'Integrado ao sistema de gestão jurídica e à plataforma de atendimento: quando não encontra a informação, ' +
         'passa a conversa para a equipe.',
-      link: { href: '/atendimento', texto: 'Conheça o atendimento no WhatsApp →' },
+      link: { href: '/atendimento', texto: 'Conheça o atendimento →' },
     },
     {
       nome: 'Avisos ao cliente no WhatsApp',
@@ -71,7 +126,7 @@ export const tecnologia = {
         'O escritório avisa o cliente antes de ele perguntar: o andamento novo no processo, os lembretes da audiência e ' +
         'da perícia e o aviso de que não há novidade. Sempre pelo WhatsApp oficial, o que deixa menos espaço para o ' +
         'golpe do falso advogado.',
-      link: { href: '/avisos', texto: 'Conheça os avisos ao cliente →' },
+      link: { href: '/avisos', texto: 'Conheça os avisos →' },
     },
     {
       nome: 'Automação de fluxos de trabalho',
@@ -197,5 +252,5 @@ export const equipe = {
 
 export const contato = {
   titulo: 'Vamos conversar sobre o seu escritório?',
-  texto: 'Conte como o escritório funciona hoje, e mostramos por onde começar.',
+  texto: 'Conte como o escritório funciona hoje, ou como você quer abrir o seu, e mostramos por onde começar.',
 };

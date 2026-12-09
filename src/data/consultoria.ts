@@ -186,7 +186,8 @@ export const perguntas = [
     pergunta: 'Para quem é a consultoria?',
     resposta:
       'Para escritórios que cresceram e sentem que a operação depende demais dos sócios: o atendimento passa por ' +
-      'eles, os prazos ficam em controles manuais e o cliente novo só chega por indicação.',
+      'eles, os prazos ficam em controles manuais e o cliente novo só chega por indicação. E para quem vai abrir o ' +
+      'próprio escritório e quer começar com o atendimento, os prazos e os processos já organizados.',
   },
   {
     pergunta: 'Quanto custa?',

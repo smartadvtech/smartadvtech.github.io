@@ -1,0 +1,41 @@
+---
+import Titulo from './Titulo.astro';
+import { portas } from '../data/site';
+import { linkDeContato } from '../lib/contato';
+---
+
+<section id="para-quem" class="bg-white" aria-labelledby="para-quem-titulo">
+  <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+    <Titulo
+      id="para-quem-titulo"
+      eyebrow="Para quem"
+      titulo="Do escritório que quer crescer ao que ainda vai abrir"
+      texto="O diagnóstico gratuito é o primeiro passo dos dois: em 30 minutos, entendemos onde o escritório está e mostramos por onde começar."
+    />
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      {
+        portas.map((porta) => (
+          <article class="flex flex-col rounded-sm border border-navy-950/10 bg-marfim p-8 sm:p-10">
+            <p class="eyebrow text-ouro-800">{porta.eyebrow}</p>
+            <h3 class="mt-4 font-serif text-3xl font-semibold text-navy-950">{porta.titulo}</h3>
+            <p class="mt-4 leading-relaxed text-tinta-suave">{porta.texto}</p>
+            {'link' in porta ? (
+              <a href={porta.link.href} class="mt-auto pt-8 text-sm font-semibold text-ouro-800 hover:text-navy-950">
+                {porta.link.texto}
+              </a>
+            ) : (
+              <a
+                href={linkDeContato(porta.contato)}
+                class="mt-auto pt-8 text-sm font-semibold text-ouro-800 hover:text-navy-950"
+                data-rastrear={porta.contato.rastrear}
+              >
+                {porta.textoDoContato}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
