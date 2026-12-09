@@ -1,6 +1,6 @@
 /**
  * Os textos da página do atendimento no WhatsApp (/atendimento), a página da campanha. Só o que a SmartADV entrega
- * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu, os lembretes e o aviso de resposta nova fazem
+ * hoje, sem o nome das ferramentas. A IA das perguntas fora do menu, os lembretes e o aviso de andamento novo fazem
  * parte da mensalidade, e só são ligados com a autorização do escritório; o aviso de processo sem novidade é um
  * adicional. Os avisos têm a página deles (/avisos, em src/data/avisos.ts), e aqui fica só a chamada para ela. A
  * página não mostra preço: o investimento é definido no diagnóstico.
@@ -263,7 +263,7 @@ export const avisos = {
     'Com os avisos ao cliente, as notícias do processo chegam pelo WhatsApp oficial do escritório, sem o cliente ' +
     'precisar perguntar. E o cliente bem informado fica menos exposto ao golpe do falso advogado.',
   nota:
-    'O aviso de resposta nova e os lembretes fazem parte da mensalidade. O aviso de processo sem novidade é um ' +
+    'O aviso de andamento novo e os lembretes fazem parte da mensalidade. O aviso de processo sem novidade é um ' +
     'adicional, orçado no diagnóstico. Todos só são ligados com a autorização do escritório.',
   link: { href: '/avisos', texto: 'Conheça os avisos ao cliente e o golpe do falso advogado →' },
 };
@@ -358,7 +358,7 @@ export const investimento = {
     'Consulta de andamento, audiência e perícia',
     'Respostas da IA às perguntas fora do menu',
     'Lembretes de audiência e perícia ao cliente',
-    'Aviso ao cliente de resposta nova no processo',
+    'Aviso ao cliente de andamento novo no processo',
     'Relatório de uso todo mês',
     'Aviso de uso da cota por e-mail',
   ],
@@ -393,7 +393,7 @@ export const perguntas = [
   {
     pergunta: 'O escritório pode avisar o cliente antes de ele perguntar?',
     resposta:
-      'Pode. O aviso de uma resposta nova no processo e os lembretes da audiência e da perícia fazem parte da ' +
+      'Pode. O aviso de um andamento novo no processo e os lembretes da audiência e da perícia fazem parte da ' +
       'mensalidade, e saem pelo WhatsApp oficial do escritório. O aviso de que o processo segue sem novidade é um ' +
       'adicional, orçado no diagnóstico.',
     link: { href: '/avisos', texto: 'Conheça os avisos ao cliente →' },
@@ -447,7 +447,7 @@ export const perguntas = [
     resposta:
       'Uma mensalidade fixa, definida no diagnóstico gratuito conforme o número de clientes do escritório. Ela ' +
       'inclui a consulta, a IA para as perguntas fora do menu, os lembretes de audiência e perícia e o aviso de ' +
-      'resposta nova no processo. A implantação é orçada no mesmo diagnóstico, e a plataforma de atendimento e o ' +
+      'andamento novo no processo. A implantação é orçada no mesmo diagnóstico, e a plataforma de atendimento e o ' +
       'sistema de gestão são pagos direto aos fornecedores.',
   },
 ];

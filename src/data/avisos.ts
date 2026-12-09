@@ -18,8 +18,8 @@ export const hero = {
   titulo: 'O golpe do falso advogado se aproveita do silêncio.',
   texto:
     'O golpista usa os dados públicos do processo para se passar pelo advogado e pedir dinheiro ao cliente. Com os ' +
-    'avisos ao cliente, o escritório dá as notícias antes de o cliente perguntar, sempre pelo WhatsApp oficial: a ' +
-    'resposta nova no processo, os lembretes da audiência e da perícia e, quando não há novidade, o aviso de que o ' +
+    'avisos ao cliente, o escritório dá as notícias antes de o cliente perguntar, sempre pelo WhatsApp oficial: o ' +
+    'andamento novo no processo, os lembretes da audiência e da perícia e, quando não há novidade, o aviso de que o ' +
     'processo segue em andamento.',
   detalhe: 'Parte do atendimento no WhatsApp · diagnóstico gratuito',
 };
@@ -39,7 +39,7 @@ export const conversa: readonly Mensagem[] = [
   {
     de: 'aviso',
     titulo: 'Novidade no seu processo',
-    texto: 'Olá, Mariana! Há uma resposta nova do escritório no processo 0001234-87.2025.8.26.0100.',
+    texto: 'Olá, Mariana! Há um andamento novo no processo 0001234-87.2025.8.26.0100.',
     botao: 'Consultar agora',
   },
   { de: 'cliente', texto: 'Consultar agora' },
@@ -80,9 +80,9 @@ export const golpe = [
 
 export const avisos = [
   {
-    titulo: 'Resposta nova no processo',
+    titulo: 'Andamento novo no processo',
     texto:
-      'Quando a equipe publica uma resposta nova para o cliente no sistema de gestão, ele recebe o aviso com um botão ' +
+      'Quando a equipe registra um andamento novo para o cliente no sistema de gestão, ele recebe o aviso com um botão ' +
       'para consultar o processo na hora, pelo assistente do escritório.',
   },
   {
@@ -129,7 +129,7 @@ export const antesDepois = {
 export const comoFunciona = [
   {
     titulo: 'A equipe trabalha como sempre',
-    texto: 'Registra as respostas, as audiências e as perícias no sistema de gestão do escritório. Nada muda na rotina.',
+    texto: 'Registra os andamentos, as audiências e as perícias no sistema de gestão do escritório. Nada muda na rotina.',
   },
   {
     titulo: 'A SmartADV acompanha o sistema',
@@ -137,7 +137,7 @@ export const comoFunciona = [
   },
   {
     titulo: 'O cliente recebe no WhatsApp do escritório',
-    texto: 'Das 8h às 20h, e consulta o processo pelo assistente, a qualquer hora, com a resposta que a equipe escreveu.',
+    texto: 'Das 8h às 20h, e consulta o processo pelo assistente, a qualquer hora, com o texto que a equipe escreveu.',
   },
 ];
 
@@ -156,7 +156,7 @@ export const regras = [
   },
   {
     titulo: 'Uma vez só',
-    texto: 'Cada novidade vira um aviso, uma vez. A resposta apagada logo depois de publicada não chega ao cliente.',
+    texto: 'Cada novidade vira um aviso, uma vez. O andamento apagado logo depois de registrado não chega ao cliente.',
   },
   {
     titulo: 'Tudo no relatório',
@@ -198,14 +198,14 @@ export const perguntas: { pergunta: string; resposta: string; link?: { href: str
   {
     pergunta: 'Com que frequência o cliente recebe os avisos?',
     resposta:
-      'O aviso de resposta nova sai a cada resposta que a equipe publica para o cliente. Os lembretes, 7 dias, 3 dias ' +
-      'e 1 dia antes da audiência e da perícia. O de processo sem novidade, no intervalo que o escritório escolher. ' +
-      'Todos das 8h às 20h.',
+      'O aviso de andamento novo sai a cada andamento que a equipe registra para o cliente. Os lembretes, 7 dias, ' +
+      '3 dias e 1 dia antes da audiência e da perícia. O de processo sem novidade, no intervalo que o escritório ' +
+      'escolher. Todos das 8h às 20h.',
   },
   {
-    pergunta: 'E se a equipe publicar uma resposta por engano?',
+    pergunta: 'E se a equipe registrar um andamento por engano?',
     resposta:
-      'O aviso espera alguns minutos antes de sair: a resposta apagada ou trocada nesse meio-tempo não é avisada.',
+      'O aviso espera alguns minutos antes de sair: o andamento apagado ou trocado nesse meio-tempo não é avisado.',
   },
   {
     pergunta: 'Quem escreve as mensagens?',
@@ -222,7 +222,7 @@ export const perguntas: { pergunta: string; resposta: string; link?: { href: str
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'O aviso de resposta nova e os lembretes da audiência e da perícia fazem parte da mensalidade do atendimento ' +
+      'O aviso de andamento novo e os lembretes da audiência e da perícia fazem parte da mensalidade do atendimento ' +
       'no WhatsApp, com um limite de avisos por mês. O aviso de processo sem novidade é um adicional. O investimento ' +
       'é definido no diagnóstico gratuito. Cada aviso é uma mensagem que o escritório inicia, e o WhatsApp a cobra ' +
       'à parte, na conta do escritório na plataforma de atendimento.',

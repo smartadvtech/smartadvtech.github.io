@@ -51,7 +51,7 @@ a resposta seguinte com "**O contexto central não carregou pelo import**" e o m
   canonical aponta para o domínio.
 - **Texto novo:** em português, no tom do resto do site, e só o que os sócios decidiram anunciar, pelo contexto do
   produto, que eles mantêm. A IA das perguntas fora do menu aparece só na página do atendimento. Ela, os lembretes de
-  audiência e perícia e o aviso de resposta nova fazem parte da mensalidade, e só são ligados com a autorização do
+  audiência e perícia e o aviso de andamento novo fazem parte da mensalidade, e só são ligados com a autorização do
   escritório; o aviso de processo sem novidade é um adicional, orçado no diagnóstico. O golpe do falso advogado
   aparece sem a promessa de que os avisos o impedem: eles acostumam o cliente ao canal oficial do escritório.
 - **Sem preço:** o site não mostra valores, nem no texto, nem nos dados estruturados (`offers`), nem na imagem de

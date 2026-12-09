@@ -68,7 +68,7 @@ export const tecnologia = {
     {
       nome: 'Avisos ao cliente no WhatsApp',
       texto:
-        'O escritório avisa o cliente antes de ele perguntar: a resposta nova no processo, os lembretes da audiência e ' +
+        'O escritório avisa o cliente antes de ele perguntar: o andamento novo no processo, os lembretes da audiência e ' +
         'da perícia e o aviso de que não há novidade. Sempre pelo WhatsApp oficial, o que deixa menos espaço para o ' +
         'golpe do falso advogado.',
       link: { href: '/avisos', texto: 'Conheça os avisos ao cliente →' },
